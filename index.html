@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Merry ❤️</title>
+
+<style>
+body{
+margin:0;
+background:#f6efe6;
+font-family:monospace;
+overflow:hidden;
+text-align:center;
+}
+
+/* floating tiny hearts */
+.heart{
+position:fixed;
+color:#ff4d6d;
+font-size:12px;
+animation:fall linear infinite;
+}
+@keyframes fall{
+0%{transform:translateY(-10vh);}
+100%{transform:translateY(110vh);}
+}
+
+/* pixel window */
+.window{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+border:6px solid #e64980;
+background:#ffc9de;
+box-shadow:10px 10px 0 #e64980;
+width:90%;
+max-width:340px;
+}
+
+/* title bar */
+.titlebar{
+background:#ff8fab;
+padding:8px;
+font-weight:bold;
+color:#fff;
+display:flex;
+justify-content:space-between;
+}
+
+/* window body */
+.content{
+padding:20px;
+background: repeating-linear-gradient(
+45deg,
+#ffd6e7,
+#ffd6e7 10px,
+#ffc2dc 10px,
+#ffc2dc 20px
+);
+}
+
+/* pixel text */
+h2{
+color:#c9184a;
+margin-bottom:20px;
+}
+
+/* pixel boy */
+.boy{
+font-size:70px;
+margin:15px 0;
+animation:pop 1.2s steps(4);
+}
+@keyframes pop{
+0%{transform:scale(0);}
+100%{transform:scale(1);}
+}
+
+/* buttons */
+button{
+padding:10px 20px;
+margin:10px;
+font-size:16px;
+border:4px solid #e64980;
+background:#fff;
+box-shadow:4px 4px 0 #e64980;
+}
+
+button:active{
+transform:translate(4px,4px);
+box-shadow:0 0 0;
+}
+
+#no{
+position:absolute;
+}
+
+/* result */
+#result{
+display:none;
+padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="window" id="main">
+<div class="titlebar">
+<span>LOVE.exe</span>
+<span>▢ ✕</span>
+</div>
+
+<div class="content">
+<h2> Merry rai 
+Will you be my Valentine?</h2>
+
+<div class="boy">🧍‍♂️🌻🌻</div>
+
+<button id="yes">YES</button>
+<button id="no">NO</button>
+</div>
+</div>
+
+<div class="window" id="result">
+<div class="titlebar">
+<span>LOVE CONFIRMED</span>
+<span>❤</span>
+</div>
+
+<div class="content">
+
+<h2>I KNEW YOU LOVE ME ❤️</h2>
+
+<div class="boy">🧍‍♂️💐🌻</div>
+
+<p style="font-size:14px; white-space:pre-line;">
+ My beautiful Cupcake  💖
+From the moment you came into my life everything started feeling softer brighter and more meaningful like my world quietly learned a new language made of your smile your voice and your presence I don’t know what magic you carry but every time I think of you my heart feels calm excited and alive all at once
+
+What we have is still new still fresh like the first sunrise after a long night and that’s what makes it so mesmerizing because every day with you feels like the beginning of something magical I don’t want perfect moments I just want real ones with you because even your simplest words feel like poetry to me
+
+If love is a journey then meeting you was my favorite destination and my most beautiful beginning I promise to cherish you gently admire you deeply and stand beside you sincerely as long as my heart knows how to beat
+
+With all my feelings and all my heart
+I love you with every fibre of my soul ♥️
+From your man Akash Yonzon 💌
+
+</p>
+</div>
+</div>
+
+<script>
+
+/* floating hearts */
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(4+Math.random()*4)+"s";
+h.innerHTML="❤";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),8000);
+},200);
+
+/* NO button runs */
+let no=document.getElementById("no");
+
+function move(){
+no.style.top=Math.random()*80+"vh";
+no.style.left=Math.random()*80+"vw";
+}
+
+no.addEventListener("mouseover",move);
+no.addEventListener("touchstart",move);
+
+/* YES click */
+document.getElementById("yes").onclick=()=>{
+document.getElementById("main").style.display="none";
+document.getElementById("result").style.display="block";
+}
+</script>
+
+</body>
+</html>
